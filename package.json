@@ -9,9 +9,20 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1048.0",
+    "@aws-sdk/lib-storage": "^3.1048.0",
+    "@aws-sdk/s3-presigned-post": "^3.1048.0",
+    "@elevenlabs/elevenlabs-js": "^2.47.0",
+    "@fal-ai/client": "^1.10.1",
+    "@google/genai": "^1.52.0",
+    "firebase": "^12.13.0",
+    "firebase-admin": "^13.10.0",
     "next": "16.2.6",
+    "openai": "^5.23.2",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "replicate": "^1.4.0",
+    "zustand": "^5.0.13"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

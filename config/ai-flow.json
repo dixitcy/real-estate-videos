@@ -1,0 +1,424 @@
+{
+  "meta": {
+    "version": 1
+  },
+  "overrides": {
+    "allowUserProviderOverride": {
+      "classification": false,
+      "script_compose": false,
+      "story_compose": false,
+      "story_grid_expand_plan": false,
+      "script_plan": true,
+      "shots_plan": false,
+      "image_replace_product": false,
+      "broll_analyze": false,
+      "tts_generate": false,
+      "video_generate": true,
+      "retime_align": false,
+      "slideshow_script": false
+    },
+    "allowUserModelOverride": {
+      "classification": false,
+      "script_compose": false,
+      "story_compose": false,
+      "story_grid_expand_plan": false,
+      "script_plan": true,
+      "shots_plan": false,
+      "image_replace_product": false,
+      "broll_analyze": false,
+      "tts_generate": false,
+      "video_generate": true,
+      "retime_align": false,
+      "slideshow_script": false
+    }
+  },
+  "flows": {
+    "classification": {
+      "provider": "openai",
+      "model": "gpt-5.2-2025-12-11"
+    },
+    "script_compose": {
+      "provider": "claude",
+      "model": "claude-opus-4-6",
+      "fallback": [
+        "openai:gpt-5.2-2025-12-11",
+        "google:gemini-3-pro-preview"
+      ]
+    },
+    "story_compose": {
+      "provider": "claude",
+      "model": "claude-opus-4-6",
+      "temperature": 0.35,
+      "maxTokens": 16000,
+      "fallback": [
+        "google:gemini-3-pro-preview",
+        "openai:gpt-5.2-2025-12-11"
+      ]
+    },
+    "script_plan": {
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "temperature": 0.25,
+      "maxTokens": 6400,
+      "fallback": [
+        "claude:claude-opus-4-6"
+      ]
+    },
+    "story_grid": {
+      "enabled": false
+    },
+    "story_grid_image": {
+      "provider": "google",
+      "model": "gemini-3-pro-image-preview",
+      "google_api": "gemini",
+      "fallback": [
+        "replicate:nano-banana-pro"
+      ]
+    },
+    "story_grid_enhance": {
+      "provider": "google",
+      "model": "gemini-3-pro-image-preview",
+      "google_api": "gemini",
+      "fallback": [
+        "replicate:nano-banana-pro"
+      ]
+    },
+    "story_grid_expand_plan": {
+      "provider": "claude",
+      "model": "claude-opus-4-6",
+      "temperature": 0.35,
+      "maxTokens": 8000,
+      "fallback": [
+        "google:gemini-3-pro-preview",
+        "openai:gpt-5.2-2025-12-11"
+      ]
+    },
+    "shots_plan": {
+      "provider": "claude",
+      "model": "claude-opus-4-6",
+      "fallback": [
+        "google:gemini-3-pro-preview",
+        "openai:gpt-5.2-2025-12-11"
+      ]
+    },
+    "contact_sheet_prompt": {
+      "provider": "google",
+      "model": "gemini-3-pro-preview",
+      "google_api": "gemini",
+      "temperature": 0.3,
+      "maxTokens": 1400,
+      "fallback": [
+        "claude:claude-opus-4-5-20250929",
+        "openai:gpt-5.2-2025-12-11"
+      ]
+    },
+    "slideshow_script": {
+      "provider": "google",
+      "model": "gemini-3-pro-preview",
+      "google_api": "vertex",
+      "temperature": 0.25,
+      "maxTokens": 1400,
+      "fallback": [
+        "openai:gpt-5.2-2025-12-11",
+        "claude:claude-sonnet-4-5-20250929"
+      ]
+    },
+    "contact_sheet_image": {
+      "provider": "google",
+      "model": "gemini-3-pro-image-preview",
+      "google_api": "gemini",
+      "fallback": [
+        "replicate:nano-banana-pro"
+      ]
+    },
+    "product_shoot_plan": {
+      "provider": "openai",
+      "model": "gpt-5.2-2025-12-11",
+      "temperature": 0.35,
+      "maxTokens": 4500,
+      "fallback": [
+        "claude:claude-opus-4-6"
+      ],
+      "prompt_profile": "campaign_v1",
+      "prompt_profile_by_video_format": {
+        "product_shoot": "campaign_v1",
+        "ugc_ad": "base_derived_v1",
+        "ugc_reaction_video": "base_derived_v1"
+      },
+      "allow_prompt_profile_override": true,
+      "available_prompt_profiles": [
+        "campaign_v1",
+        "base_derived_v1"
+      ]
+    },
+    "product_shoot_script_compose": {
+      "provider": "openai",
+      "model": "gpt-5.2-2025-12-11",
+      "temperature": 0.3,
+      "maxTokens": 2200,
+      "fallback": [
+        "claude:claude-opus-4-6",
+        "google:gemini-3-pro-preview"
+      ]
+    },
+    "product_shoot_grid_prompt_adapt": {
+      "provider": "openai",
+      "model": "gpt-5.2-2025-12-11",
+      "temperature": 0.2,
+      "maxTokens": 2600
+    },
+    "product_shoot_clip_video": {
+      "model": "kling-3.0"
+    },
+    "product_shoot_hook_clip_video": {
+      "provider": "fal",
+      "model": "kling-3.0",
+      "fallback": [
+        "fal:seedance-1.5-pro",
+        "kenburns"
+      ]
+    },
+    "product_shoot_clip_prompt_synthesis": {
+      "mode": "llm_with_panel_image",
+      "provider": "openai",
+      "model": "gpt-5.2-2025-12-11",
+      "temperature": 0.2,
+      "maxTokens": 1200
+    },
+    "product_shoot_hook_clip_prompt_synthesis": {
+      "mode": "llm_with_hook_image",
+      "provider": "openai",
+      "model": "gpt-5.2-2025-12-11",
+      "temperature": 0.2,
+      "maxTokens": 1200
+    },
+    "product_shoot_base_prompt": {
+      "blocks": {
+        "integration": true,
+        "framing": false,
+        "visibility": false,
+        "style": false,
+        "environment": false,
+        "composition": false,
+        "constraints": false
+      }
+    },
+    "product_shoot_hook_base_image": {
+      "provider": "fal",
+      "model": "openai/gpt-image-2/edit",
+      "text_model": "openai/gpt-image-2",
+      "image_size": "auto",
+      "quality": "high",
+      "output_format": "png",
+      "fallback": [
+        "existing_reference_workflow"
+      ]
+    },
+    "product_shoot_hook_base_prompt_synthesis": {
+      "mode": "llm_with_references",
+      "provider": "openai",
+      "model": "gpt-5.2-2025-12-11",
+      "temperature": 0.2,
+      "maxTokens": 1400
+    },
+    "product_shoot_talking_avatar_routing": {
+      "auto_provider": "aurora",
+      "auto_fallback_order": [
+        "aurora"
+      ],
+      "premium_default_provider": "seedance2",
+      "premium_fallback_order": [
+        "seedance2",
+        "kling_sync3",
+        "aurora"
+      ]
+    },
+    "product_shoot_talking_avatar_aurora": {
+      "provider": "fal",
+      "model": "fal-ai/creatify/aurora",
+      "resolution": "720p",
+      "guidance_scale": 1,
+      "audio_guidance_scale": 2
+    },
+    "product_shoot_talking_avatar_seedance_source_video": {
+      "provider": "fal",
+      "model": "bytedance/seedance-2.0/fast/image-to-video",
+      "mode": "image_to_video",
+      "input": {}
+    },
+    "product_shoot_talking_avatar_source_video_analysis": {
+      "enabled": true,
+      "apply_to": [
+        "seedance2"
+      ],
+      "provider": "gemini",
+      "model": "gemini-3-pro-preview",
+      "detect_dialogue_window": true,
+      "head_padding_sec": 0.08,
+      "tail_padding_sec": 0.12,
+      "min_duration_ratio": 0.75,
+      "max_extra_duration_sec": 1.5,
+      "min_window_duration_sec": 1,
+      "trim_method": "ffmpeg"
+    },
+    "product_shoot_talking_avatar_kling_source_video": {
+      "provider": "fal",
+      "model": "fal-ai/kling-video/v3/pro/image-to-video",
+      "duration_sec": 5,
+      "negative_prompt": "blur, distort, and low quality",
+      "cfg_scale": 0.5,
+      "input": {
+        "generate_audio": false
+      }
+    },
+    "product_shoot_talking_avatar_lipsync": {
+      "provider": "fal",
+      "model": "fal-ai/sync-lipsync/v3",
+      "sync_mode": "cut_off",
+      "fallback": [
+        "fal-ai/sync-lipsync/v2/pro"
+      ]
+    },
+    "product_shoot_talking_avatar_upscale": {
+      "enabled": false,
+      "provider": "fal",
+      "model": "fal-ai/topaz/upscale/video",
+      "topaz_model": "Starlight Precise 2.5",
+      "upscale_factor": 1.5,
+      "grain": 0.03,
+      "input": {}
+    },
+    "product_shoot_talking_avatar_timing_planner": {
+      "mode": "gap_weights",
+      "provider": "openai",
+      "model": "gpt-5.2-2025-12-11",
+      "temperature": 0.2,
+      "maxTokens": 1800,
+      "fallback": [
+        "claude:claude-opus-4-6",
+        "google:gemini-3-pro-preview"
+      ]
+    },
+    "image_generate": {
+      "provider": "google",
+      "model": "gemini-3-pro-image-preview",
+      "alt": [
+        "replicate:nano-banana"
+      ]
+    },
+    "image_replace_product": {
+      "provider": "google",
+      "model": "gemini-3-pro-image-preview",
+      "use_pro_stack": true,
+      "fallback": [
+        "google:gemini-2.5-flash-image"
+      ]
+    },
+    "image_generate_single_step": {
+      "enabled": true,
+      "provider": "google",
+      "model": "gemini-3-pro-image-preview",
+      "variant": "pro",
+      "fallback": [
+        "replicate:nano-banana-pro"
+      ],
+      "fallback_to_two_step": true
+    },
+    "product_image_enhance": {
+      "provider": "google",
+      "model": "gemini-3-pro-image-preview",
+      "google_api": "gemini",
+      "variant": "pro",
+      "fallback": [
+        "replicate:nano-banana-pro"
+      ]
+    },
+    "broll_analyze": {
+      "provider": "openai",
+      "model": "gpt-5.2-2025-12-11",
+      "fallback": [
+        "openai:gpt-5.2-2025-12-11",
+        "google:gemini-3-pro-preview"
+      ]
+    },
+    "video_generate": {
+      "provider": "google",
+      "model": "veo-3.1-fast-generate-001",
+      "google_api": "vertex",
+      "model_preference": [
+        "veo-3.1-fast-generate-001",
+        "veo-3.1-generate-001",
+        "veo-3.0-generate-001",
+        "fal:seedance-1.5-pro",
+        "replicate:google/veo-3.1-fast",
+        "wan-2.2",
+        "seedance-1-pro"
+      ],
+      "fallback": [
+        "fal:seedance-1.5-pro",
+        "replicate:google/veo-3.1-fast",
+        "replicate:wan-2.2",
+        "replicate:seedance-1-pro"
+      ]
+    },
+    "video_prompt_options": {
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "temperature": 0.2,
+      "maxTokens": 1400
+    },
+    "contact_sheet_clips": {
+      "provider": "google",
+      "model": "veo-3.1-fast-generate-001",
+      "generation_mode": "individual",
+      "image_source": "keyframes",
+      "fallback": [
+        "kling:kling-2.6-pro"
+      ]
+    },
+    "music_generate": {
+      "provider": "google",
+      "model": "lyria-002",
+      "google_api": "vertex",
+      "fallback": [
+        "replicate:google/lyria-2"
+      ]
+    },
+    "music_prompt": {
+      "provider": "openai",
+      "model": "gpt-5.2-2025-12-11",
+      "fallback": [
+        "claude:claude-opus-4-6",       
+        "google:gemini-3-pro-preview"
+      ]
+    },
+    "tts_generate": {
+      "provider": "elevenlabs",
+      "model": "eleven_v3"
+    },
+    "talking_avatar_base": {
+      "provider": "fal",
+      "model": "fal-ai/creatify/aurora",
+      "fallback": [
+        "replicate:bytedance/seedance-1-pro",
+        "replicate:bytedance/seedance-1-lite",
+        "google:veo-3.1-fast-generate-001"
+      ]
+    },
+    "transcribe_align": {
+      "provider": "openai",
+      "model": "whisper-1"
+    },
+    "retime_align": {
+      "provider": "openai",
+      "model": "gpt-5.2-2025-12-11"
+    }
+  },
+  "limits": {
+    "shots_execute_concurrency_default": 20,
+    "llm": {
+      "defaultTemperature": 0.2,
+      "defaultMaxTokens": 1200
+    }
+  }
+}
